@@ -21,43 +21,11 @@ body {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    overflow-x: hidden;
-}
-
-.wrapper {
-    width: 100%;
-    max-width: 480px;
-}
-
-.language-switch {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.lang-btn {
-    width: auto;
-    min-width: 110px;
-    padding: 11px 20px;
-    border: 1px solid #dce1e9;
-    border-radius: 10px;
-    background: white;
-    color: #344054;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 0;
-}
-
-.lang-btn.active {
-    background: #d32f2f;
-    color: white;
-    border-color: #d32f2f;
 }
 
 .calculator {
     width: 100%;
+    max-width: 480px;
     background: #fff;
     padding: 30px;
     border-radius: 20px;
@@ -68,7 +36,6 @@ h2 {
     text-align: center;
     color: #202b3c;
     margin-bottom: 8px;
-    font-size: 24px;
 }
 
 .subtitle {
@@ -91,7 +58,6 @@ label {
 
 input, select {
     width: 100%;
-    min-width: 0;
     padding: 14px;
     border: 1px solid #dce1e9;
     border-radius: 10px;
@@ -178,309 +144,146 @@ button:hover {
     margin-top: 12px;
 }
 
-/* Urdu Mode */
-
-body.urdu {
-    font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq",
-                 "Noto Sans Arabic", Arial, sans-serif;
-}
-
-body.urdu .calculator {
-    direction: rtl;
-    text-align: right;
-}
-
-body.urdu h2,
-body.urdu .subtitle {
-    text-align: center;
-}
-
-body.urdu label {
-    text-align: right;
-}
-
-body.urdu .result-row {
-    direction: rtl;
-    text-align: right;
-}
-
-body.urdu .result-row strong {
-    text-align: left;
-}
-
-body.urdu input,
-body.urdu select {
-    direction: rtl;
-    text-align: right;
-}
-
-body.urdu .result-row.total strong {
-    direction: ltr;
-}
-
-body.urdu .percentage-box {
-    direction: rtl;
-}
-
-body.urdu .reset,
-body.urdu .primary-btn {
-    font-family: inherit;
-}
-
-/* Tablet */
-
-@media (max-width: 768px) {
-    body {
-        padding: 15px;
-    }
-
-    .wrapper {
-        max-width: 480px;
-    }
-
-    .calculator {
-        padding: 25px;
-    }
-}
-
-/* Mobile */
-
-@media (max-width: 480px) {
-    body {
-        padding: 12px;
-        align-items: flex-start;
-    }
-
-    .wrapper {
-        margin-top: 10px;
-    }
-
-    .calculator {
-        padding: 20px 16px;
-        border-radius: 16px;
-    }
-
-    h2 {
-        font-size: 22px;
-    }
-
-    .subtitle {
-        font-size: 12px;
-        margin-bottom: 24px;
-    }
-
-    label {
-        font-size: 14px;
-    }
-
-    input, select {
-        padding: 13px 11px;
-        font-size: 15px;
-    }
-
-    .percentage-box {
-        gap: 8px;
-    }
-
-    button {
-        padding: 14px 10px;
-        font-size: 15px;
-    }
-
-    .result {
-        padding: 17px 13px;
-    }
-
-    .result-row {
-        font-size: 13px;
-        flex-wrap: wrap;
-    }
-
-    .result-row strong {
-        overflow-wrap: anywhere;
-    }
-
-    .total strong {
-        font-size: 20px;
-    }
-
-    .lang-btn {
-        min-width: 105px;
-        padding: 10px;
-        font-size: 14px;
-    }
-}
-
-@media (max-width: 360px) {
-    .calculator {
-        padding: 18px 12px;
-    }
-
-    h2 {
-        font-size: 20px;
-    }
-
-    .result-row {
-        font-size: 12px;
-    }
-}
 </style>
 </head>
 
 <body>
-    
-<div class="main-layout">
 
-    <div class="product-list" id="productList">
+<div class="product-list" id="productList">
 
-        <div class="product active" data-name="Panwari D/48"
-             data-percent="6" data-rate="7680">
-            <h3 data-en="Panwari D/48" data-ur="پانواڑی D/48">Panwari D/48</h3>
-            <div class="check">✓</div>
+    <div class="product active"
+         data-name="Panwari D/48"
+         data-percent="6"
+         data-rate="7680">
+        <div>
+            <h3>Panwari D/48</h3>
+            <p>Rate: Rs. 7,680 | Commission: 6%</p>
         </div>
-
-        <div class="product" data-name="Panwari D/24"
-             data-percent="6" data-rate="3840">
-            <h3 data-en="Panwari D/24" data-ur="پانواڑی D/24">Panwari D/24</h3>
-            <div class="check"></div>
-        </div>
-
-        <div class="product" data-name="Panwari Pouch"
-             data-percent="6" data-rate="3840">
-            <h3 data-en="Panwari Pouch" data-ur="پانواڑی پاؤچ">Panwari Pouch</h3>
-            <div class="check"></div>
-        </div>
-
-        <div class="product" data-name="Crunch Meva"
-             data-percent="4" data-rate="6120">
-            <h3 data-en="Crunch Meva" data-ur="کرنچ میوہ">Crunch Meva</h3>
-            <div class="check"></div>
-        </div>
-
-        <div class="product" data-name="One Time"
-             data-percent="6" data-rate="9000">
-            <h3 data-en="One Time" data-ur="ون ٹائم">One Time</h3>
-            <div class="check"></div>
-        </div>
-
+        <div class="check">✓</div>
     </div>
 
-    <!-- Apna calculator yahan rakho -->
+    <div class="product"
+         data-name="Panwari D/24"
+         data-percent="6"
+         data-rate="3840">
+        <div>
+            <h3>Panwari D/24</h3>
+            <p>Rate: Rs. 3,840 | Commission: 6%</p>
+        </div>
+        <div class="check"></div>
+    </div>
 
-    <div class="calculator">
-        <!-- Existing calculator ka complete content yahan same rahega -->
+    <div class="product"
+         data-name="Panwari Pouch"
+         data-percent="6"
+         data-rate="3840">
+        <div>
+            <h3>Panwari Pouch</h3>
+            <p>Rate: Rs. 3,840 | Commission: 6%</p>
+        </div>
+        <div class="check"></div>
+    </div>
+
+    <div class="product"
+         data-name="Crunch Meva"
+         data-percent="4"
+         data-rate="6120">
+        <div>
+            <h3>Crunch Meva</h3>
+            <p>Rate: Rs. 6,120 | Commission: 4%</p>
+        </div>
+        <div class="check"></div>
+    </div>
+
+    <div class="product"
+         data-name="One Time"
+         data-percent="6"
+         data-rate="9000">
+        <div>
+            <h3>One Time</h3>
+            <p>Rate: Rs. 9,000 | Commission: 6%</p>
+        </div>
+        <div class="check"></div>
     </div>
 
 </div>
 
+<div class="calculator">
 
-<div class="wrapper">
+    <h2>Commission Calculator</h2>
+    <p class="subtitle">Calculate Your Commission Instantly</p>
 
-    <!-- LANGUAGE BUTTONS -->
-
-    <div class="language-switch">
-        <button class="lang-btn active" id="englishBtn"
-                onclick="setLanguage('en')">
-            English
-        </button>
-
-        <button class="lang-btn" id="urduBtn"
-                onclick="setLanguage('ur')">
-            اردو
-        </button>
+    <div class="field">
+        <label>Rate (Rs.)</label>
+        <input type="number" id="rate" placeholder="Enter rate" min="0" step="any">
     </div>
 
-    <div class="calculator">
+    <div class="field">
+        <label>Commission Percentage (%)</label>
+        <div class="percentage-box">
+            <select id="percentageSelect">
+                <option value="">Select %</option>
+                <option value="1">1%</option>
+                <option value="2">2%</option>
+                <option value="3">3%</option>
+                <option value="4">4%</option>
+                <option value="5">5%</option>
+                <option value="6">6%</option>
+                <option value="7">7%</option>
+                <option value="8">8%</option>
+                <option value="9">9%</option>
+                <option value="10">10%</option>
+                <option value="other">Custom</option>
+            </select>
 
-        <h2 id="heading">Commission Calculator</h2>
+            <input type="number" id="percentage"
+                   placeholder="Enter %" min="0" max="100" step="any">
+        </div>
+    </div>
 
-        <p class="subtitle" id="subtitle">
-            Calculate Your Commission Instantly
-        </p>
+    <div class="field">
+        <label>Total Quantity</label>
+        <input type="number" id="quantity"
+               placeholder="Enter total quantity" min="0" step="any">
+    </div>
 
-        <div class="field">
-            <label id="rateLabel">Rate (Rs.)</label>
-            <input type="number" id="rate"
-                   placeholder="Enter rate" min="0" step="any">
+    <button onclick="calculate()">Calculate Commission</button>
+
+    <div class="result" id="result">
+
+        <h3>Calculation Details</h3>
+
+        <div class="result-row">
+            <span>Rate</span>
+            <strong id="showRate"></strong>
         </div>
 
-        <div class="field">
-            <label id="percentageLabel">
-                Commission Percentage (%)
-            </label>
-
-            <div class="percentage-box">
-
-                <select id="percentageSelect">
-                    <option value="">Select %</option>
-                    <option value="1">1%</option>
-                    <option value="2">2%</option>
-                    <option value="3">3%</option>
-                    <option value="4">4%</option>
-                    <option value="5">5%</option>
-                    <option value="6">6%</option>
-                    <option value="7">7%</option>
-                    <option value="8">8%</option>
-                    <option value="9">9%</option>
-                    <option value="10">10%</option>
-                    <option value="other">Custom</option>
-                </select>
-
-                <input type="number" id="percentage"
-                       placeholder="Enter %" min="0"
-                       max="100" step="any">
-
-            </div>
+        <div class="result-row">
+            <span>Quantity</span>
+            <strong id="showQuantity"></strong>
         </div>
 
-        <div class="field">
-            <label id="quantityLabel">Total Quantity</label>
-
-            <input type="number" id="quantity"
-                   placeholder="Enter total quantity"
-                   min="0" step="any">
+        <div class="result-row">
+            <span>Percentage</span>
+            <strong id="showPercentage"></strong>
         </div>
 
-        <button class="primary-btn" onclick="calculate()" id="calculateBtn">
-            Calculate Commission
+        <div class="result-row">
+            <span>Total Sale Amount</span>
+            <strong id="saleAmount"></strong>
+        </div>
+
+        <div class="result-row total">
+            <span>Total Commission</span>
+            <strong id="commission"></strong>
+        </div>
+
+        <button class="reset" onclick="resetCalculator()">
+            Reset Calculator
         </button>
 
-        <div class="result" id="result">
-
-            <h3 id="detailsHeading">Calculation Details</h3>
-
-            <div class="result-row">
-                <span id="showRateLabel">Rate</span>
-                <strong id="showRate"></strong>
-            </div>
-
-            <div class="result-row">
-                <span id="showQuantityLabel">Quantity</span>
-                <strong id="showQuantity"></strong>
-            </div>
-
-            <div class="result-row">
-                <span id="showPercentageLabel">Percentage</span>
-                <strong id="showPercentage"></strong>
-            </div>
-
-            <div class="result-row">
-                <span id="saleAmountLabel">Total Sale Amount</span>
-                <strong id="saleAmount"></strong>
-            </div>
-
-            <div class="result-row total">
-                <span id="commissionLabel">Total Commission</span>
-                <strong id="commission"></strong>
-            </div>
-
-            <button class="reset" onclick="resetCalculator()" id="resetBtn">
-                Reset Calculator
-            </button>
-
-        </div>
-
     </div>
+
 </div>
 
 <script>
@@ -490,122 +293,21 @@ const quantityInput = document.getElementById("quantity");
 const percentageInput = document.getElementById("percentage");
 const percentageSelect = document.getElementById("percentageSelect");
 
-let currentLanguage = "en";
-
-/* LANGUAGE TRANSLATIONS */
-
-const translations = {
-
-    en: {
-        heading: "Commission Calculator",
-        subtitle: "Calculate Your Commission Instantly",
-        rateLabel: "Rate (Rs.)",
-        ratePlaceholder: "Enter rate",
-        percentageLabel: "Commission Percentage (%)",
-        selectPercent: "Select %",
-        custom: "Custom",
-        percentagePlaceholder: "Enter %",
-        quantityLabel: "Total Quantity",
-        quantityPlaceholder: "Enter total quantity",
-        calculateBtn: "Calculate Commission",
-        detailsHeading: "Calculation Details",
-        showRateLabel: "Rate",
-        showQuantityLabel: "Quantity",
-        showPercentageLabel: "Percentage",
-        saleAmountLabel: "Total Sale Amount",
-        commissionLabel: "Total Commission",
-        resetBtn: "Reset Calculator",
-        alert: "Please enter valid Rate, Percentage and Quantity!"
-    },
-
-    ur: {
-        heading: "کمیشن کیلکولیٹر",
-        subtitle: "اپنا کمیشن فوری معلوم کریں",
-        rateLabel: "ریٹ (روپے)",
-        ratePlaceholder: "ریٹ درج کریں",
-        percentageLabel: "کمیشن کی شرح (%)",
-        selectPercent: "شرح منتخب کریں",
-        custom: "اپنی مرضی",
-        percentagePlaceholder: "شرح درج کریں",
-        quantityLabel: "کل مقدار",
-        quantityPlaceholder: "کل مقدار درج کریں",
-        calculateBtn: "کمیشن کا حساب لگائیں",
-        detailsHeading: "حساب کی تفصیلات",
-        showRateLabel: "ریٹ",
-        showQuantityLabel: "مقدار",
-        showPercentageLabel: "کمیشن کی شرح",
-        saleAmountLabel: "کل فروخت کی رقم",
-        commissionLabel: "کل کمیشن",
-        resetBtn: "دوبارہ شروع کریں",
-        alert: "براہ کرم درست ریٹ، کمیشن کی شرح اور مقدار درج کریں!"
-    }
-
-};
-
-/* CHANGE LANGUAGE */
-
-function setLanguage(language) {
-
-    currentLanguage = language;
-
-    const t = translations[language];
-
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
-
-    document.body.classList.toggle("urdu", language === "ur");
-
-    document.getElementById("englishBtn").classList.toggle(
-        "active", language === "en"
-    );
-
-    document.getElementById("urduBtn").classList.toggle(
-        "active", language === "ur"
-    );
-
-    Object.keys(t).forEach(key => {
-
-        const element = document.getElementById(key);
-
-        if (element) {
-            element.innerText = t[key];
-        }
-
-    });
-
-    rateInput.placeholder = t.ratePlaceholder;
-    quantityInput.placeholder = t.quantityPlaceholder;
-    percentageInput.placeholder = t.percentagePlaceholder;
-
-    percentageSelect.options[0].text = t.selectPercent;
-    percentageSelect.options[11].text = t.custom;
-}
-
-/* PERCENTAGE SELECT */
-
 percentageSelect.addEventListener("change", function() {
-
     if (this.value !== "other" && this.value !== "") {
         percentageInput.value = this.value;
     } else {
         percentageInput.value = "";
         percentageInput.focus();
     }
-
 });
 
-/* NUMBER FORMAT */
-
 function formatNumber(value) {
-
     return value.toLocaleString("en-PK", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     });
-
 }
-
-/* CALCULATE COMMISSION */
 
 function calculate() {
 
@@ -619,10 +321,8 @@ function calculate() {
         !Number.isFinite(percentage) ||
         percentage < 0 || percentage > 100
     ) {
-
-        alert(translations[currentLanguage].alert);
+        alert("Please enter valid Rate, Percentage and Quantity!");
         return;
-
     }
 
     let totalSale = rate * quantity;
@@ -645,25 +345,15 @@ function calculate() {
         "Rs. " + formatNumber(totalCommission);
 
     document.getElementById("result").style.display = "block";
-
 }
 
-/* RESET CALCULATOR */
-
 function resetCalculator() {
-
     rateInput.value = "";
     quantityInput.value = "";
     percentageInput.value = "";
     percentageSelect.value = "";
-
     document.getElementById("result").style.display = "none";
-
 }
-
-/* DEFAULT LANGUAGE */
-
-setLanguage("en");
 
 </script>
 
