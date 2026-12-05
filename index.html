@@ -4,358 +4,1544 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Commission Calculator</title>
+<title>Hira Foods | Premium Company Profile & Product Catalogue</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Premium Typography -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+  --red:#9b1018;
+  --deep:#26070b;
+  --wine:#570a11;
+  --gold:#dcb66b;
+  --gold-light:#f8dfa5;
+  --cream:#fff8ec;
+  --muted:#d7c8b9;
+  --line:rgba(220,182,107,.38);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #eef1f6;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+*{
+  box-sizing:border-box;
 }
 
-.calculator {
-    width: 100%;
-    max-width: 480px;
-    background: #fff;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 15px 45px rgba(0,0,0,0.10);
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:'DM Sans',sans-serif;
+  color:var(--cream);
 }
 
-h2 {
-    text-align: center;
-    color: #202b3c;
-    margin-bottom: 8px;
+body{
+  background:
+    linear-gradient(rgba(30,5,9,.83),rgba(30,5,9,.88)),
+    url('BG.png') center/cover fixed;
 }
 
-.subtitle {
-    text-align: center;
-    color: #8993a3;
-    margin-bottom: 30px;
-    font-size: 13px;
+button{
+  font-family:'DM Sans',sans-serif;
 }
 
-.field {
-    margin-bottom: 20px;
+.catalogue{
+  width:100%;
+  padding:0;
 }
 
-label {
-    display: block;
-    font-weight: bold;
-    color: #344054;
-    margin-bottom: 9px;
+.page{
+  display:none;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:min(100%,210mm);
+  min-height:297mm;
+  margin:0 auto;
+  background:
+    linear-gradient(140deg,rgba(25,5,9,.95),rgba(80,8,17,.94));
+  animation:pageEnter .45s ease;
 }
 
-input, select {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #dce1e9;
-    border-radius: 10px;
-    font-size: 16px;
-    outline: none;
-    background: #f9fafc;
+.page.active{
+  display:flex;
+  flex-direction:column;
 }
 
-input:focus, select:focus {
-    border-color: #d32f2f;
+.page::before{
+  content:"";
+  position:absolute;
+  inset:5mm;
+  border:1px solid var(--line);
+  pointer-events:none;
+  z-index:2;
 }
 
-.percentage-box {
-    display: flex;
-    gap: 10px;
+.page::after{
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(180,30,35,.12),transparent 70%);
+  top:30%;
+  right:-200px;
+  pointer-events:none;
+  z-index:-1;
 }
 
-.percentage-box select {
-    width: 40%;
+@keyframes pageEnter{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-.percentage-box input {
-    width: 60%;
+/* Typography */
+
+.heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,5vw,64px);
+  font-weight:700;
+  line-height:1.08;
+  color:var(--cream);
 }
 
-button {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    background: #d32f2f;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 5px;
+.gold{
+  color:var(--gold);
 }
 
-button:hover {
-    background: #a91f1f;
+.eyebrow{
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--gold);
 }
 
-.result {
-    margin-top: 25px;
-    padding: 22px;
-    background: #f3f6fa;
-    border-radius: 14px;
-    display: none;
+.body-copy{
+  font-size:13px;
+  line-height:2;
+  color:#dfd0c2;
+  font-weight:400;
 }
 
-.result h3 {
-    color: #344054;
-    font-size: 15px;
-    margin-bottom: 15px;
+/* Header and Footer */
+
+.page-header{
+  min-height:85px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px 10%;
+  border-bottom:1px solid var(--line);
 }
 
-.result-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 12px 0;
-    color: #596579;
-    font-size: 14px;
+.logo{
+  width:105px;
+  height:58px;
+  object-fit:contain;
 }
 
-.result-row strong {
-    color: #202b3c;
-    text-align: right;
+.header-text{
+  font-size:10px;
+  letter-spacing:2.5px;
+  color:var(--gold);
+  font-weight:700;
+  text-align:right;
 }
 
-.total {
-    border-top: 1px solid #d5dce6;
-    padding-top: 18px;
-    margin-top: 18px;
+.page-content{
+  flex:1;
+  padding:35px 10%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
 }
 
-.total strong {
-    color: #d32f2f;
-    font-size: 23px;
+.page-footer{
+  min-height:45px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 10%;
+  border-top:1px solid var(--line);
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:#cdbcae;
 }
 
-.reset {
-    background: #263449;
-    margin-top: 12px;
+/* Welcome Cover */
+
+.welcome{
+  text-align:center;
+  justify-content:center;
+  background:
+    linear-gradient(135deg,rgba(25,4,8,.79),rgba(83,7,17,.80)),
+    url('BG.png') center/cover;
 }
 
+.welcome-content{
+  width:90%;
+  max-width:850px;
+  margin:auto;
+  padding:55px 25px;
+}
+
+.welcome-logo{
+  width:195px;
+  height:125px;
+  object-fit:contain;
+  margin-bottom:30px;
+}
+
+.welcome h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(58px,10vw,100px);
+  line-height:1;
+  letter-spacing:5px;
+  font-weight:800;
+  color:var(--gold-light);
+  text-shadow:0 8px 35px #0009;
+  margin:18px 0;
+}
+
+.welcome-sub{
+  font-size:12px;
+  letter-spacing:5px;
+  color:#f6e8d5;
+  margin:22px 0;
+}
+
+.welcome-rule{
+  width:65%;
+  height:1px;
+  margin:25px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+.welcome-intro{
+  max-width:620px;
+  margin:0 auto 32px;
+  font-size:14px;
+  line-height:2;
+  color:#ebdaca;
+}
+
+.btn-gold{
+  border:1px solid var(--gold-light);
+  padding:14px 28px;
+  border-radius:3px;
+  background:linear-gradient(135deg,#ffe6ae,#bd873b);
+  color:#321006;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  transition:.3s;
+}
+
+.btn-gold:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 25px #0007;
+  color:#321006;
+}
+
+/* About Company */
+
+.about-photo{
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  border:1px solid var(--line);
+  padding:7px;
+  background:#ffffff09;
+  box-shadow:0 15px 35px #0006;
+}
+
+.history-card{
+  padding:20px;
+  text-align:center;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.045);
+  margin-top:15px;
+}
+
+.history-year{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;
+  line-height:1;
+  font-weight:800;
+  color:var(--gold-light);
+}
+
+.history-label{
+  margin-top:8px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#e8d5c1;
+}
+
+/* Mission Vision */
+
+.value-card{
+  height:100%;
+  padding:25px 20px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(0,0,0,.15));
+}
+
+.value-number{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;
+  color:var(--gold);
+  font-weight:700;
+}
+
+.value-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  color:var(--gold-light);
+  margin:5px 0 12px;
+}
+
+.value-card p{
+  font-size:12px;
+  line-height:1.9;
+  color:#d9c9bb;
+  margin:0;
+}
+
+.values-strip{
+  border:1px solid var(--line);
+  padding:20px;
+  text-align:center;
+  margin-top:20px;
+  background:rgba(255,255,255,.035);
+}
+
+.values-strip h3{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);
+  font-size:30px;
+}
+
+/* Product Pages */
+
+.product-page{
+  background:
+    radial-gradient(circle at 12% 48%,rgba(130,15,25,.30),transparent 42%),
+    linear-gradient(140deg,rgba(20,5,8,.97),rgba(68,7,15,.96));
+}
+
+.product-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  align-items:center;
+}
+
+.product-image-box{
+  min-height:390px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:linear-gradient(145deg,rgba(112,16,25,.40),rgba(15,5,7,.7));
+  box-shadow:12px 15px 35px #0007;
+}
+
+.product-image{
+  width:100%;
+  height:355px;
+  object-fit:contain;
+}
+
+.product-description h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4vw,53px);
+  font-weight:700;
+  line-height:1.05;
+  color:var(--gold-light);
+  margin:15px 0;
+}
+
+.product-description p{
+  color:#dfd0c2;
+  font-size:12px;
+  line-height:1.95;
+}
+
+.ingredients-title{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin:22px 0 12px;
+}
+
+.ingredient-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.ingredient{
+  background:#fff2db;
+  color:#492116;
+  border-radius:30px;
+  padding:7px 11px;
+  font-size:10px;
+  font-weight:700;
+}
+
+.product-feature{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:20px;
+}
+
+.feature{
+  border:1px solid var(--line);
+  padding:8px 11px;
+  color:var(--gold-light);
+  font-size:10px;
+  border-radius:3px;
+}
+
+/* Two products on one page */
+
+.dual-products{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:stretch;
+}
+
+.mini-product{
+  padding:16px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.035);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+}
+
+.mini-product img{
+  width:100%;
+  height:210px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+.mini-product h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  color:var(--gold-light);
+}
+
+.mini-product p{
+  font-size:11px;
+  line-height:1.8;
+  color:#dfd0c2;
+}
+
+/* Contact Page */
+
+.contact-page{
+  background:linear-gradient(140deg,rgba(25,5,9,.96),rgba(103,8,19,.94));
+}
+
+.contact-box{
+  max-width:650px;
+  width:100%;
+  margin:auto;
+  text-align:center;
+  padding:45px 30px;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.19);
+}
+
+.contact-box h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:58px;
+  line-height:1;
+  font-weight:700;
+}
+
+.contact-box p{
+  color:#e4d4c3;
+  font-size:13px;
+  line-height:2.2;
+}
+
+.contact-item{
+  padding:12px;
+  border-bottom:1px solid rgba(231,189,105,.18);
+  color:#f5dfbd;
+  font-size:12px;
+}
+
+.contact-item strong{
+  color:var(--gold);
+}
+
+/* Navigation */
+
+.navigation{
+  position:fixed;
+  right:20px;
+  bottom:18px;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.nav-btn{
+  border:1px solid #f1d18d;
+  background:linear-gradient(135deg,#f1d18d,#bd8b42);
+  color:#281009;
+  padding:11px 15px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  border-radius:3px;
+  transition:.2s;
+}
+
+.nav-btn:hover{
+  background:#fff2d5;
+  transform:translateY(-2px);
+}
+
+.nav-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.page-counter{
+  position:fixed;
+  left:20px;
+  bottom:26px;
+  z-index:1000;
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  background:rgba(30,5,9,.8);
+  padding:8px 12px;
+  border:1px solid var(--line);
+}
+
+/* Tablet / Mobile */
+
+@media(max-width:768px){
+
+  .page{
+    min-height:100svh;
+    width:100%;
+  }
+
+  .page::before{
+    inset:8px;
+  }
+
+  .page-header{
+    min-height:65px;
+    padding:10px 7%;
+  }
+
+  .logo{
+    width:82px;
+    height:45px;
+  }
+
+  .header-text{
+    font-size:8px;
+    letter-spacing:1.2px;
+  }
+
+  .page-content{
+    padding:35px 8% 90px;
+  }
+
+  .welcome-content{
+    padding:35px 12px;
+  }
+
+  .welcome-logo{
+    width:155px;
+    height:100px;
+  }
+
+  .welcome-sub{
+    font-size:10px;
+    letter-spacing:3px;
+  }
+
+  .product-layout{
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+
+  .product-image-box{
+    min-height:260px;
+  }
+
+  .product-image{
+    height:245px;
+  }
+
+  .about-photo{
+    height:220px;
+  }
+
+  .dual-products{
+    grid-template-columns:1fr;
+  }
+
+  .mini-product img{
+    height:180px;
+  }
+
+  .contact-box{
+    padding:30px 18px;
+  }
+
+  .contact-box h1{
+    font-size:44px;
+  }
+
+  .page-footer{
+    padding:10px 7%;
+    font-size:7px;
+    letter-spacing:.7px;
+  }
+
+  .navigation{
+    right:8px;
+    bottom:8px;
+    gap:4px;
+  }
+
+  .nav-btn{
+    padding:9px 9px;
+    font-size:8px;
+  }
+
+  .page-counter{
+    left:8px;
+    bottom:14px;
+    font-size:9px;
+  }
+}
+
+/* A4 PDF / PRINT SETTINGS */
+
+@page{
+  size:A4 portrait;
+  margin:0;
+}
+
+@media print{
+
+  html,body{
+    width:210mm !important;
+    margin:0 !important;
+    padding:0 !important;
+    background:#20070b !important;
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+  }
+
+  .catalogue{
+    width:210mm !important;
+    margin:0 !important;
+    padding:0 !important;
+  }
+
+  .page{
+    display:flex !important;
+    flex-direction:column !important;
+    width:210mm !important;
+    height:297mm !important;
+    min-height:297mm !important;
+    max-height:297mm !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:hidden !important;
+    page-break-after:always !important;
+    break-after:page !important;
+    animation:none !important;
+  }
+
+  .page:last-child{
+    page-break-after:auto !important;
+    break-after:auto !important;
+  }
+
+  .page::before{
+    inset:7mm;
+  }
+
+  .page-header{
+    min-height:23mm;
+    padding:5mm 14mm;
+  }
+
+  .logo{
+    width:30mm;
+    height:17mm;
+  }
+
+  .page-content{
+    flex:1;
+    padding:10mm 15mm;
+  }
+
+  .page-footer{
+    min-height:13mm;
+    padding:3mm 14mm;
+    font-size:8px;
+  }
+
+  .welcome-content{
+    padding:18mm 10mm;
+  }
+
+  .welcome-logo{
+    width:50mm;
+    height:33mm;
+  }
+
+  .welcome h1{
+    font-size:76pt;
+  }
+
+  .heading{
+    font-size:43pt;
+  }
+
+  .body-copy{
+    font-size:10pt;
+  }
+
+  .about-photo{
+    height:72mm;
+  }
+
+  .history-year{
+    font-size:38pt;
+  }
+
+  .value-card{
+    padding:7mm 5mm;
+  }
+
+  .value-card h3{
+    font-size:23pt;
+  }
+
+  .value-card p{
+    font-size:9pt;
+  }
+
+  .product-layout{
+    gap:7mm;
+  }
+
+  .product-image-box{
+    min-height:105mm;
+    padding:5mm;
+  }
+
+  .product-image{
+    height:95mm;
+  }
+
+  .product-description h2{
+    font-size:36pt;
+  }
+
+  .product-description p{
+    font-size:9pt;
+  }
+
+  .ingredient{
+    font-size:8pt;
+  }
+
+  .feature{
+    font-size:8pt;
+  }
+
+  .mini-product{
+    padding:5mm;
+  }
+
+  .mini-product img{
+    height:65mm;
+  }
+
+  .mini-product h3{
+    font-size:25pt;
+  }
+
+  .mini-product p{
+    font-size:9pt;
+  }
+
+  .contact-box h1{
+    font-size:48pt;
+  }
+
+  .navigation,
+  .page-counter{
+    display:none !important;
+  }
+
+  button{
+    display:none !important;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="product-list" id="productList">
+<div class="catalogue">
 
-    <div class="product active"
-         data-name="Panwari D/48"
-         data-percent="6"
-         data-rate="7680">
-        <div>
-            <h3>Panwari D/48</h3>
-            <p>Rate: Rs. 7,680 | Commission: 6%</p>
-        </div>
-        <div class="check">✓</div>
+<!-- PAGE 1: WELCOME -->
+
+<section class="page welcome active" id="page1">
+
+  <div class="welcome-content">
+
+    <img src="images/logo.png"
+         class="welcome-logo"
+         alt="Hira Foods Logo">
+
+    <div class="eyebrow">Proudly Presenting</div>
+
+    <h1>HIRA FOODS</h1>
+
+    <div class="welcome-sub">
+      QUALITY • TASTE • TRUST
     </div>
 
-    <div class="product"
-         data-name="Panwari D/24"
-         data-percent="6"
-         data-rate="3840">
-        <div>
-            <h3>Panwari D/24</h3>
-            <p>Rate: Rs. 3,840 | Commission: 6%</p>
-        </div>
-        <div class="check"></div>
+    <div class="welcome-rule"></div>
+
+    <p class="welcome-intro">
+      A tradition of quality, a passion for taste and
+      a commitment to trust. Discover the Hira Foods
+      collection of premium mouth fresheners and
+      confectionery products, proudly serving customers
+      and business partners since 1990.
+    </p>
+
+    <button class="btn-gold" onclick="goToPage(2)">
+      EXPLORE OUR COMPANY & PRODUCTS &nbsp; →
+    </button>
+
+    <div class="mt-4 eyebrow">
+      ESTABLISHED 1990
     </div>
 
-    <div class="product"
-         data-name="Panwari Pouch"
-         data-percent="6"
-         data-rate="3840">
-        <div>
-            <h3>Panwari Pouch</h3>
-            <p>Rate: Rs. 3,840 | Commission: 6%</p>
+  </div>
+
+  <div class="page-footer">
+    <span>HIRA FOODS</span>
+    <span>PREMIUM COMPANY PROFILE & CATALOGUE</span>
+  </div>
+
+</section>
+
+
+<!-- PAGE 2: ABOUT HIRA FOODS -->
+
+<section class="page about-page" id="page2">
+
+  <div class="page-header">
+    <img src="images/logo.png" class="logo" alt="Hira Foods Logo">
+    <span class="header-text">OUR COMPANY & HISTORY</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="row align-items-center g-4">
+
+      <div class="col-lg-7">
+
+        <div class="eyebrow">Who We Are</div>
+
+        <h1 class="heading mt-3 mb-4">
+          A Legacy of Quality.
+          <span class="gold">A Passion for Taste.</span>
+        </h1>
+
+        <p class="body-copy">
+          Hira Foods is a food manufacturing company
+          based in Korangi, Karachi, Pakistan, proudly
+          established in 1990.
+        </p>
+
+        <p class="body-copy">
+          With a long-standing presence in the food
+          industry, we specialize in mouth fresheners
+          and confectionery products. Our work brings
+          together carefully selected ingredients,
+          thoughtful product preparation and a
+          commitment to consistent quality.
+        </p>
+
+        <p class="body-copy">
+          We believe that a successful food business
+          is built on customer satisfaction, dependable
+          products and lasting business relationships.
+          Our goal is to serve customers, retailers and
+          distributors with products they can trust.
+        </p>
+
+      </div>
+
+      <div class="col-lg-5">
+
+        <!-- Replace with actual factory / company image -->
+
+        <img src="images/company.jpg"
+             class="about-photo"
+             alt="Hira Foods Manufacturing">
+
+        <div class="history-card">
+
+          <div class="history-year">1990</div>
+
+          <div class="history-label">
+            OUR JOURNEY BEGAN
+          </div>
+
+          <div class="gold mt-3 fw-bold">
+            Proudly Serving Since 1990
+          </div>
+
         </div>
-        <div class="check"></div>
+
+      </div>
+
     </div>
 
-    <div class="product"
-         data-name="Crunch Meva"
-         data-percent="4"
-         data-rate="6120">
-        <div>
-            <h3>Crunch Meva</h3>
-            <p>Rate: Rs. 6,120 | Commission: 4%</p>
-        </div>
-        <div class="check"></div>
+    <div class="mt-4">
+
+      <div class="eyebrow mb-2">What We Do</div>
+
+      <h2 class="heading" style="font-size:36px">
+        Our Business at a Glance
+      </h2>
+
+      <p class="body-copy">
+        We focus on food manufacturing, mouth freshener
+        development, confectionery products and supplying
+        our collection to customers and business partners.
+        Through our commitment to quality and continuous
+        improvement, we aim to strengthen our presence
+        in the food industry.
+      </p>
+
     </div>
 
-    <div class="product"
-         data-name="One Time"
-         data-percent="6"
-         data-rate="9000">
-        <div>
-            <h3>One Time</h3>
-            <p>Rate: Rs. 9,000 | Commission: 6%</p>
-        </div>
-        <div class="check"></div>
+  </div>
+
+  <div class="page-footer">
+    <span>HIRA FOODS</span>
+    <span>02 / COMPANY INTRODUCTION</span>
+  </div>
+
+</section>
+
+
+<!-- PAGE 3: MISSION & VISION -->
+
+<section class="page" id="page3">
+
+  <div class="page-header">
+    <img src="images/logo.png" class="logo" alt="Hira Foods Logo">
+    <span class="header-text">OUR PURPOSE & VALUES</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="text-center mb-5">
+
+      <div class="eyebrow">What Drives Us</div>
+
+      <h1 class="heading mt-3">
+        Our Mission & <span class="gold">Vision</span>
+      </h1>
+
+      <p class="body-copy mt-3">
+        Guided by experience, driven by quality and
+        inspired by the trust of our customers.
+      </p>
+
     </div>
+
+    <div class="row g-3">
+
+      <div class="col-md-6">
+
+        <div class="value-card">
+
+          <div class="value-number">01</div>
+
+          <h3>Our Mission</h3>
+
+          <p>
+            To manufacture and deliver enjoyable food
+            products with a strong focus on quality,
+            consistency and customer satisfaction.
+            We aim to create value for our customers
+            and business partners through dependable
+            products and responsible business practices.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <div class="value-card">
+
+          <div class="value-number">02</div>
+
+          <h3>Our Vision</h3>
+
+          <p>
+            To become a recognized and trusted name
+            in the food industry by continuously improving
+            our products, strengthening our distribution
+            network and building lasting relationships
+            with customers across Pakistan and beyond.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <div class="value-card">
+
+          <div class="value-number">03</div>
+
+          <h3>Our Values</h3>
+
+          <p>
+            Quality, honesty, customer satisfaction,
+            consistency and trust are the values
+            that guide our work and shape our
+            relationships with every business partner.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6">
+
+        <div class="value-card">
+
+          <div class="value-number">04</div>
+
+          <h3>Our Commitment</h3>
+
+          <p>
+            We are committed to maintaining care in
+            product preparation, improving our standards
+            and delivering products that reflect our
+            dedication to taste and quality.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="values-strip">
+
+      <div class="eyebrow">Our Promise</div>
+
+      <h3 class="mt-2">
+        Quality • Taste • Trust
+      </h3>
+
+      <p class="body-copy mb-0">
+        Building relationships and creating memorable
+        taste experiences since 1990.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HIRA FOODS</span>
+    <span>03 / MISSION & VISION</span>
+  </div>
+
+</section>
+
+
+<!-- PAGE 4: PANWARI D/48 -->
+
+<section class="page product-page" id="page4">
+
+  <div class="page-header">
+    <img src="images/logo.png" class="logo" alt="Hira Foods Logo">
+    <span class="header-text">OUR PRODUCT COLLECTION</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="product-layout">
+
+      <div class="product-image-box">
+
+        <img src="images/panwari-d48.png"
+             class="product-image"
+             alt="Panwari D/48">
+
+      </div>
+
+      <div class="product-description">
+
+        <div class="eyebrow">
+          Hira Foods Collection / 01
+        </div>
+
+        <h2>Panwari D/48</h2>
+
+        <p>
+          Experience the delightful taste of Hira Foods
+          Panwari. A carefully prepared mouth freshener
+          blend created to bring a refreshing finish to
+          your everyday moments and special occasions.
+        </p>
+
+        <div class="ingredients-title">
+          OUR INGREDIENTS
+        </div>
+
+        <div class="ingredient-list">
+
+          <span class="ingredient">Sugar Coated</span>
+          <span class="ingredient">Fennel Seeds</span>
+          <span class="ingredient">Coconut</span>
+          <span class="ingredient">Coriander</span>
+          <span class="ingredient">Menthol</span>
+          <span class="ingredient">Dry Dates</span>
+          <span class="ingredient">Food Colour</span>
+
+        </div>
+
+        <div class="product-feature">
+
+          <span class="feature">48 Pieces per Box</span>
+          <span class="feature">Premium Quality</span>
+          <span class="feature">Hira Foods</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HIRA FOODS</span>
+    <span>04 / PANWARI D/48</span>
+  </div>
+
+</section>
+
+
+<!-- PAGE 5: PANWARI D/24 -->
+
+<section class="page product-page" id="page5">
+
+  <div class="page-header">
+    <img src="images/logo.png" class="logo" alt="Hira Foods Logo">
+    <span class="header-text">OUR PRODUCT COLLECTION</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="product-layout">
+
+      <div class="product-image-box">
+
+        <img src="images/panwari-d24.png"
+             class="product-image"
+             alt="Panwari D/24">
+
+      </div>
+
+      <div class="product-description">
+
+        <div class="eyebrow">
+          Hira Foods Collection / 02
+        </div>
+
+        <h2>Panwari D/24</h2>
+
+        <p>
+          Discover the signature taste of Hira Foods
+          Panwari in a convenient pack. A refreshing
+          blend made for sharing enjoyable moments
+          with family, friends and guests.
+        </p>
+
+        <div class="ingredients-title">
+          OUR INGREDIENTS
+        </div>
+
+        <div class="ingredient-list">
+
+          <span class="ingredient">Sugar Coated</span>
+          <span class="ingredient">Fennel Seeds</span>
+          <span class="ingredient">Coconut</span>
+          <span class="ingredient">Coriander</span>
+          <span class="ingredient">Menthol</span>
+          <span class="ingredient">Dry Dates</span>
+          <span class="ingredient">Food Colour</span>
+
+        </div>
+
+        <div class="product-feature">
+
+          <span class="feature">24 Pieces per Box</span>
+          <span class="feature">Premium Quality</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HIRA FOODS</span>
+    <span>05 / PANWARI D/24</span>
+  </div>
+
+</section>
+
+
+<!-- PAGE 6: PANWARI POUCH & CRUNCH MEVA -->
+
+<section class="page product-page" id="page6">
+
+  <div class="page-header">
+    <img src="images/logo.png" class="logo" alt="Hira Foods Logo">
+    <span class="header-text">OUR PRODUCT COLLECTION</span>
+  </div>
+
+  <div class="page-content">
+
+    <div class="text-center mb-4">
+
+      <div class="eyebrow">Hira Foods Collection</div>
+
+      <h1 class="heading mt-2">
+        More to <span class="gold">Explore</span>
+      </h1>
+
+      <p class="body-copy">
+        Discover more products from our collection.
+      </p>
+
+    </div>
+
+    <div class="dual-products">
+
+      <!-- PANWARI POUCH -->
+
+      <div class="mini-product">
+
+        <div class="eyebrow">
+          COLLECTION / 03
+        </div>
+
+        <img src="images/panwari-pouch.png"
+             alt="Panwari Pouch">
+
+        <h3>Panwari Pouch</h3>
+
+        <p>
+          Enjoy the distinctive Hira Foods Panwari
+          experience in a convenient pouch presentation,
+          designed for easy handling, storage and
+          everyday enjoyment.
+        </p>
+
+        <div class="product-feature justify-content-center">
+
+          <span class="feature">48 Pouches per Carton</span>
+          <span class="feature">Convenient Packing</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- CRUNCH MEVA -->
+
+      <div class="mini-product">
+
+        <div class="eyebrow">
+          COLLECTION / 04
+        </div>
+
+        <img src="images/crunch-meva.png"
+             alt="Crunch Meva">
+
+        <h3>Crunch Meva</h3>
+
+        <p>
+          Meet Crunch Meva by Hira Foods, a distinctive
+          confectionery product created to add a
+          delightful touch to your moments. Discover
+          its presentation and enjoy our collection.
+        </p>
+
+        <div class="product-feature justify-content-center">
+
+          <span class="feature">36 Boxes per Carton</span>
+          <span class="feature">Premium Collection</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HIRA FOODS</span>
+    <span>06 / OUR PRODUCT COLLECTION</span>
+  </div>
+
+</section>
+
+
+<!-- PAGE 7: CONTACT -->
+
+<section class="page contact-page" id="page7">
+
+  <div class="page-header">
+    <img src="images/logo.png" class="logo" alt="Hira Foods Logo">
+    <span class="header-text">GET IN TOUCH</span>
+  </div>
+
+  <div class="page-content d-flex align-items-center justify-content-center">
+
+    <div class="contact-box">
+
+      <div class="eyebrow">Thank You</div>
+
+      <h1 class="mt-4">
+        Let's Build
+        <span class="gold">Something Great.</span>
+      </h1>
+
+      <p class="mt-4">
+        Thank you for exploring the Hira Foods company
+        profile and product catalogue. We look forward
+        to building lasting business relationships and
+        serving you with quality, taste and trust.
+      </p>
+
+      <div class="welcome-rule"></div>
+
+      <img src="images/logo.png"
+           style="width:125px;height:75px;object-fit:contain"
+           alt="Hira Foods Logo">
+
+      <h3 class="gold mt-3"
+          style="font-family:'Cormorant Garamond',serif;font-size:32px">
+        HIRA FOODS
+      </h3>
+
+      <div class="contact-item">
+        <strong>Website:</strong>
+        www.hirafoods.pk
+      </div>
+
+      <div class="contact-item">
+        <strong>Phone:</strong>
+        +92 319 3244415
+      </div>
+
+      <div class="contact-item">
+        <strong>Email:</strong>
+        hirafoodsinfo786@gmail.com
+      </div>
+
+      <div class="contact-item">
+        <strong>Location:</strong>
+        Korangi, Karachi, Pakistan
+      </div>
+
+      <div class="welcome-rule"></div>
+
+      <div class="eyebrow">
+        Proudly Serving Since 1990
+      </div>
+
+      <p class="gold mt-3 mb-0"
+         style="letter-spacing:2px;font-weight:700">
+        QUALITY • TASTE • TRUST
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span>HIRA FOODS</span>
+    <span>07 / THANK YOU FOR YOUR TRUST</span>
+  </div>
+
+</section>
 
 </div>
 
-<div class="calculator">
 
-    <h2>Commission Calculator</h2>
-    <p class="subtitle">Calculate Your Commission Instantly</p>
+<!-- PAGE COUNTER -->
 
-    <div class="field">
-        <label>Rate (Rs.)</label>
-        <input type="number" id="rate" placeholder="Enter rate" min="0" step="any">
-    </div>
+<div class="page-counter" id="pageCounter">
+  01 / 07
+</div>
 
-    <div class="field">
-        <label>Commission Percentage (%)</label>
-        <div class="percentage-box">
-            <select id="percentageSelect">
-                <option value="">Select %</option>
-                <option value="1">1%</option>
-                <option value="2">2%</option>
-                <option value="3">3%</option>
-                <option value="4">4%</option>
-                <option value="5">5%</option>
-                <option value="6">6%</option>
-                <option value="7">7%</option>
-                <option value="8">8%</option>
-                <option value="9">9%</option>
-                <option value="10">10%</option>
-                <option value="other">Custom</option>
-            </select>
 
-            <input type="number" id="percentage"
-                   placeholder="Enter %" min="0" max="100" step="any">
-        </div>
-    </div>
+<!-- NAVIGATION -->
 
-    <div class="field">
-        <label>Total Quantity</label>
-        <input type="number" id="quantity"
-               placeholder="Enter total quantity" min="0" step="any">
-    </div>
+<div class="navigation">
 
-    <button onclick="calculate()">Calculate Commission</button>
+  <button class="nav-btn"
+          id="prevBtn"
+          onclick="previousPage()">
+    ← PREV
+  </button>
 
-    <div class="result" id="result">
+  <button class="nav-btn"
+          id="nextBtn"
+          onclick="nextPage()">
+    NEXT →
+  </button>
 
-        <h3>Calculation Details</h3>
-
-        <div class="result-row">
-            <span>Rate</span>
-            <strong id="showRate"></strong>
-        </div>
-
-        <div class="result-row">
-            <span>Quantity</span>
-            <strong id="showQuantity"></strong>
-        </div>
-
-        <div class="result-row">
-            <span>Percentage</span>
-            <strong id="showPercentage"></strong>
-        </div>
-
-        <div class="result-row">
-            <span>Total Sale Amount</span>
-            <strong id="saleAmount"></strong>
-        </div>
-
-        <div class="result-row total">
-            <span>Total Commission</span>
-            <strong id="commission"></strong>
-        </div>
-
-        <button class="reset" onclick="resetCalculator()">
-            Reset Calculator
-        </button>
-
-    </div>
+  <button class="nav-btn"
+          onclick="printCatalogue()">
+    PDF ↓
+  </button>
 
 </div>
+
 
 <script>
 
-const rateInput = document.getElementById("rate");
-const quantityInput = document.getElementById("quantity");
-const percentageInput = document.getElementById("percentage");
-const percentageSelect = document.getElementById("percentageSelect");
+let currentPage = 1;
+const totalPages = 7;
 
-percentageSelect.addEventListener("change", function() {
-    if (this.value !== "other" && this.value !== "") {
-        percentageInput.value = this.value;
-    } else {
-        percentageInput.value = "";
-        percentageInput.focus();
-    }
+function goToPage(pageNumber){
+
+  if(pageNumber < 1 || pageNumber > totalPages){
+    return;
+  }
+
+  document.querySelectorAll('.page').forEach(page=>{
+    page.classList.remove('active');
+  });
+
+  currentPage = pageNumber;
+
+  document.getElementById('page'+currentPage)
+    .classList.add('active');
+
+  updateNavigation();
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+}
+
+function updateNavigation(){
+
+  document.getElementById('pageCounter').textContent =
+    String(currentPage).padStart(2,'0') +
+    ' / ' +
+    String(totalPages).padStart(2,'0');
+
+  document.getElementById('prevBtn').disabled =
+    currentPage === 1;
+
+  document.getElementById('nextBtn').disabled =
+    currentPage === totalPages;
+
+}
+
+function nextPage(){
+
+  if(currentPage < totalPages){
+    goToPage(currentPage + 1);
+  }
+
+}
+
+function previousPage(){
+
+  if(currentPage > 1){
+    goToPage(currentPage - 1);
+  }
+
+}
+
+// Keyboard navigation
+
+document.addEventListener('keydown',function(event){
+
+  if(event.key === 'ArrowRight'){
+    nextPage();
+  }
+
+  if(event.key === 'ArrowLeft'){
+    previousPage();
+  }
+
 });
 
-function formatNumber(value) {
-    return value.toLocaleString("en-PK", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+// Print all catalogue pages
+
+function printCatalogue(){
+
+  // Ensure all seven pages are rendered for printing.
+  window.print();
+
 }
 
-function calculate() {
-
-    let rate = parseFloat(rateInput.value);
-    let quantity = parseFloat(quantityInput.value);
-    let percentage = parseFloat(percentageInput.value);
-
-    if (
-        !Number.isFinite(rate) || rate <= 0 ||
-        !Number.isFinite(quantity) || quantity <= 0 ||
-        !Number.isFinite(percentage) ||
-        percentage < 0 || percentage > 100
-    ) {
-        alert("Please enter valid Rate, Percentage and Quantity!");
-        return;
-    }
-
-    let totalSale = rate * quantity;
-
-    let totalCommission = totalSale * percentage / 100;
-
-    document.getElementById("showRate").innerText =
-        "Rs. " + formatNumber(rate);
-
-    document.getElementById("showQuantity").innerText =
-        quantity.toLocaleString("en-PK");
-
-    document.getElementById("showPercentage").innerText =
-        percentage + "%";
-
-    document.getElementById("saleAmount").innerText =
-        "Rs. " + formatNumber(totalSale);
-
-    document.getElementById("commission").innerText =
-        "Rs. " + formatNumber(totalCommission);
-
-    document.getElementById("result").style.display = "block";
-}
-
-function resetCalculator() {
-    rateInput.value = "";
-    quantityInput.value = "";
-    percentageInput.value = "";
-    percentageSelect.value = "";
-    document.getElementById("result").style.display = "none";
-}
+updateNavigation();
 
 </script>
 
 </body>
 </html>
+    
