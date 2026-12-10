@@ -63,7 +63,4 @@ html = r'''<!DOCTYPE html>
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body>
-</html>'''
-path = Path("/mnt/data/abu_birthday_muhammad_navid.html")
-path.write_text(html, encoding="utf-8")
-print(f"Created: {path} ({path.stat().st_size:,} bytes)")
+</html>
